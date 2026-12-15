@@ -114,6 +114,9 @@ function Install-Tools {
 	scoop install extras/ds4windows
 
 	scoop install games/epic-games-launcher
+
+	dotnet tool install --global 2dog
+	dotnet tool install --global dotnet-serve
 }
 
 function Configure-Clink {
@@ -283,6 +286,9 @@ function Add-Godot-Exe-Env-Variable {
 	Write-Host "Added environment variable $godotKey : $godotExeEnv"
 }
 
+function Disable-Max-Path-Limit {
+	New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+}
 
 Write-Host "Performing setup for Windows " $WinVer
 
@@ -298,5 +304,6 @@ Install-DMZ-White
 Install-FilePilot
 Install-DaVinci-Resolve
 Add-Godot-Exe-Env-Variable
+Disable-Max-Path-Limit
 
 Write-Host "Setup successful!" -ForegroundColor Green
